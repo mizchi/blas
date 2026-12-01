@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     git \
     build-essential \
     libopenblas-dev \
+    liblapack-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Install MoonBit
@@ -18,9 +19,6 @@ WORKDIR /app
 
 # Copy project files
 COPY . .
-
-# Patch moon.pkg files for Linux (replace Accelerate with OpenBLAS)
-RUN sed -i 's/-framework Accelerate/-lopenblas -lm/' src/moon.pkg src/bench/moon.pkg
 
 # Build and test
 CMD ["sh", "-c", "moon check --target native && moon test --target native"]
