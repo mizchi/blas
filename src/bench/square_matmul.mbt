@@ -1,5 +1,5 @@
 ///|
-fn square_matmul_iterations(size : Int) -> Int {
+fn square_matmul_iterations(size : Int32) -> Int32 {
   match size {
     128 => 100000
     256 => 32000
@@ -10,7 +10,7 @@ fn square_matmul_iterations(size : Int) -> Int {
 }
 
 ///|
-fn square_legacy_iterations(size : Int) -> Int {
+fn square_legacy_iterations(size : Int32) -> Int32 {
   match size {
     128 => 2000
     256 => 800
@@ -25,8 +25,8 @@ fn measure_single_sgemm_us(
   a : @blas.FloatBuffer,
   b : @blas.FloatBuffer,
   c : @blas.FloatBuffer,
-  size : Int,
-  iterations : Int,
+  size : Int32,
+  iterations : Int32,
 ) -> Double {
   let start = @env.now()
   for _ in 0..<iterations {
@@ -40,9 +40,9 @@ fn measure_batch_sgemm_us(
   a : @blas.FloatBuffer,
   b : @blas.FloatBuffer,
   c : @blas.FloatBuffer,
-  size : Int,
-  batch_calls : Int,
-  batch_width : Int,
+  size : Int32,
+  batch_calls : Int32,
+  batch_width : Int32,
 ) -> Double {
   let start = @env.now()
   for _ in 0..<batch_calls {
@@ -72,7 +72,7 @@ fn median_three(a : Double, b : Double, c : Double) -> Double {
 }
 
 ///|
-fn run_square_matmul_case(size : Int) -> Unit {
+fn run_square_matmul_case(size : Int32) -> Unit {
   let iterations = square_matmul_iterations(size)
   let legacy_iterations = square_legacy_iterations(size)
   let batch_width = 16

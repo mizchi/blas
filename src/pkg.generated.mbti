@@ -2,9 +2,9 @@
 package "mizchi/blas"
 
 // Values
-pub fn alloc_floats(Int) -> FloatBuffer
+pub fn alloc_floats(Int32) -> FloatBuffer
 
-pub fn alloc_ints(Int) -> IntBuffer
+pub fn alloc_ints(Int32) -> IntBuffer
 
 pub fn copy_from_buffer(Array[Float], FloatBuffer) -> Unit
 
@@ -14,15 +14,15 @@ pub fn free_floats(FloatBuffer) -> Unit
 
 pub fn free_ints(IntBuffer) -> Unit
 
-pub fn get_float(FloatBuffer, Int) -> Float
+pub fn get_float(FloatBuffer, Int32) -> Float
 
-pub fn get_int(IntBuffer, Int) -> Int
+pub fn get_int(IntBuffer, Int32) -> Int32
 
-pub fn layer1_fused(FloatBuffer, FloatBuffer, FloatBuffer, FloatBuffer, Int, Int, Int) -> Unit
+pub fn layer1_fused(FloatBuffer, FloatBuffer, FloatBuffer, FloatBuffer, Int32, Int32, Int32) -> Unit
 
-pub fn layer2_fused(FloatBuffer, FloatBuffer, FloatBuffer, FloatBuffer, Int, Int, Int) -> Unit
+pub fn layer2_fused(FloatBuffer, FloatBuffer, FloatBuffer, FloatBuffer, Int32, Int32, Int32) -> Unit
 
-pub fn mlp_buffers_create(Int, Int, Int, Int) -> MlpBuffers
+pub fn mlp_buffers_create(Int32, Int32, Int32, Int32) -> MlpBuffers
 
 pub fn mlp_buffers_free(MlpBuffers) -> Unit
 
@@ -32,7 +32,7 @@ pub fn mlp_buffers_init(MlpBuffers, Array[Float], Array[Float], Array[Float], Ar
 
 pub fn mlp_forward_fused(MlpBuffers) -> Unit
 
-pub fn mlp_train_buffers_create(Int, Int, Int, Int) -> MlpTrainBuffers
+pub fn mlp_train_buffers_create(Int32, Int32, Int32, Int32) -> MlpTrainBuffers
 
 pub fn mlp_train_buffers_free(MlpTrainBuffers) -> Unit
 
@@ -40,25 +40,25 @@ pub fn mlp_train_buffers_get_weights(MlpTrainBuffers, Array[Float], Array[Float]
 
 pub fn mlp_train_buffers_init_weights(MlpTrainBuffers, Array[Float], Array[Float], Array[Float], Array[Float]) -> Unit
 
-pub fn mlp_train_step(MlpTrainBuffers, Array[Float], Array[Int], Float) -> (Float, Int)
+pub fn mlp_train_step(MlpTrainBuffers, Array[Float], Array[Int32], Float) -> (Float, Int32)
 
 pub fn saxpy(Float, Array[Float], Array[Float]) -> Unit
 
 pub fn sdot(Array[Float], Array[Float]) -> Float
 
-pub fn set_float(FloatBuffer, Int, Float) -> Unit
+pub fn set_float(FloatBuffer, Int32, Float) -> Unit
 
-pub fn set_int(IntBuffer, Int, Int) -> Unit
+pub fn set_int(IntBuffer, Int32, Int32) -> Unit
 
-pub fn sgemm(Array[Float], Array[Float], Array[Float], Int, Int, Int) -> Unit
+pub fn sgemm(Array[Float], Array[Float], Array[Float], Int32, Int32, Int32) -> Unit
 
-pub fn sgemm_direct(FloatBuffer, FloatBuffer, FloatBuffer, Int, Int, Int) -> Unit
+pub fn sgemm_direct(FloatBuffer, FloatBuffer, FloatBuffer, Int32, Int32, Int32) -> Unit
 
-pub fn sgemm_direct_batch(FloatBuffer, FloatBuffer, FloatBuffer, Int, Int, Int, iterations~ : Int) -> Unit
+pub fn sgemm_direct_batch(FloatBuffer, FloatBuffer, FloatBuffer, Int32, Int32, Int32, iterations~ : Int32) -> Unit
 
-pub fn sgemv(Array[Float], Array[Float], Array[Float], Int, Int) -> Unit
+pub fn sgemv(Array[Float], Array[Float], Array[Float], Int32, Int32) -> Unit
 
-pub fn sgemv_trans(Array[Float], Array[Float], Array[Float], Int, Int) -> Unit
+pub fn sgemv_trans(Array[Float], Array[Float], Array[Float], Int32, Int32) -> Unit
 
 pub fn snrm2(Array[Float]) -> Float
 
@@ -77,10 +77,10 @@ pub struct MlpBuffers {
   weight2 : FloatBuffer
   bias2 : FloatBuffer
   output : FloatBuffer
-  batch : Int
-  input_dim : Int
-  hidden_dim : Int
-  output_dim : Int
+  batch : Int32
+  input_dim : Int32
+  hidden_dim : Int32
+  output_dim : Int32
 }
 
 pub struct MlpTrainBuffers {
@@ -100,10 +100,10 @@ pub struct MlpTrainBuffers {
   delta1 : FloatBuffer
   labels : IntBuffer
   result : FloatBuffer
-  batch : Int
-  input_dim : Int
-  hidden_dim : Int
-  output_dim : Int
+  batch : Int32
+  input_dim : Int32
+  hidden_dim : Int32
+  output_dim : Int32
 }
 
 // Type aliases

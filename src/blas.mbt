@@ -7,19 +7,19 @@
 /// A: M x K, B: K x N, C: M x N (row-major)
 #borrow(a, b, c)
 extern "C" fn native_sgemm(
-  trans_a : Int,
-  trans_b : Int,
-  m : Int,
-  n : Int,
-  k : Int,
+  trans_a : Int32,
+  trans_b : Int32,
+  m : Int32,
+  n : Int32,
+  k : Int32,
   alpha : Float,
   a : FixedArray[Byte],
-  lda : Int,
+  lda : Int32,
   b : FixedArray[Byte],
-  ldb : Int,
+  ldb : Int32,
   beta : Float,
   c : FixedArray[Byte],
-  ldc : Int,
+  ldc : Int32,
 ) -> Unit = "blas_sgemm"
 
 ///|
@@ -27,46 +27,50 @@ extern "C" fn native_sgemm(
 /// A: M x N, x: N, y: M (row-major)
 #borrow(a, x, y)
 extern "C" fn native_sgemv(
-  trans : Int,
-  m : Int,
-  n : Int,
+  trans : Int32,
+  m : Int32,
+  n : Int32,
   alpha : Float,
   a : FixedArray[Byte],
-  lda : Int,
+  lda : Int32,
   x : FixedArray[Byte],
-  incx : Int,
+  incx : Int32,
   beta : Float,
   y : FixedArray[Byte],
-  incy : Int,
+  incy : Int32,
 ) -> Unit = "blas_sgemv"
 
 ///|
 /// saxpy: y = alpha * x + y
 #borrow(x, y)
 extern "C" fn native_saxpy(
-  n : Int,
+  n : Int32,
   alpha : Float,
   x : FixedArray[Byte],
-  incx : Int,
+  incx : Int32,
   y : FixedArray[Byte],
-  incy : Int,
+  incy : Int32,
 ) -> Unit = "blas_saxpy"
 
 ///|
 /// sdot: x . y
 #borrow(x, y)
 extern "C" fn native_sdot(
-  n : Int,
+  n : Int32,
   x : FixedArray[Byte],
-  incx : Int,
+  incx : Int32,
   y : FixedArray[Byte],
-  incy : Int,
+  incy : Int32,
 ) -> Float = "blas_sdot"
 
 ///|
 /// snrm2: ||x||_2
 #borrow(x)
-extern "C" fn native_snrm2(n : Int, x : FixedArray[Byte], incx : Int) -> Float = "blas_snrm2"
+extern "C" fn native_snrm2(
+  n : Int32,
+  x : FixedArray[Byte],
+  incx : Int32,
+) -> Float = "blas_snrm2"
 
 ///|
 fn float_array_to_fixed_bytes(arr : Array[Float]) -> FixedArray[Byte] {
@@ -84,7 +88,7 @@ fn float_array_to_fixed_bytes(arr : Array[Float]) -> FixedArray[Byte] {
 ///|
 fn fixed_bytes_to_float_array(
   bytes : FixedArray[Byte],
-  count : Int,
+  count : Int32,
 ) -> Array[Float] {
   let arr : Array[Float] = Array::make(count, Float::from_int(0))
   for i in 0..<count {
@@ -104,9 +108,9 @@ pub fn sgemm(
   a : Array[Float],
   b : Array[Float],
   c : Array[Float],
-  m : Int,
-  n : Int,
-  k : Int,
+  m : Int32,
+  n : Int32,
+  k : Int32,
 ) -> Unit {
   let a_bytes = float_array_to_fixed_bytes(a)
   let b_bytes = float_array_to_fixed_bytes(b)
@@ -126,8 +130,8 @@ pub fn sgemv(
   a : Array[Float],
   x : Array[Float],
   y : Array[Float],
-  m : Int,
-  n : Int,
+  m : Int32,
+  n : Int32,
 ) -> Unit {
   let a_bytes = float_array_to_fixed_bytes(a)
   let x_bytes = float_array_to_fixed_bytes(x)
@@ -146,8 +150,8 @@ pub fn sgemv_trans(
   a : Array[Float],
   x : Array[Float],
   y : Array[Float],
-  m : Int,
-  n : Int,
+  m : Int32,
+  n : Int32,
 ) -> Unit {
   let a_bytes = float_array_to_fixed_bytes(a)
   let x_bytes = float_array_to_fixed_bytes(x)
@@ -198,7 +202,7 @@ pub fn snrm2(x : Array[Float]) -> Float {
 pub struct FloatBuffer(Int64)
 
 ///|
-extern "C" fn native_alloc_floats(count : Int) -> Int64 = "blas_alloc_floats"
+extern "C" fn native_alloc_floats(count : Int32) -> Int64 = "blas_alloc_floats"
 
 ///|
 extern "C" fn native_free_floats(buf : Int64) -> Unit = "blas_free_floats"
@@ -208,7 +212,7 @@ extern "C" fn native_free_floats(buf : Int64) -> Unit = "blas_free_floats"
 extern "C" fn native_copy_from_bytes(
   dst : Int64,
   src : FixedArray[Byte],
-  count : Int,
+  count : Int32,
 ) -> Unit = "blas_copy_from_bytes"
 
 ///|
@@ -216,41 +220,41 @@ extern "C" fn native_copy_from_bytes(
 extern "C" fn native_copy_to_bytes(
   dst : FixedArray[Byte],
   src : Int64,
-  count : Int,
+  count : Int32,
 ) -> Unit = "blas_copy_to_bytes"
 
 ///|
-extern "C" fn native_get_float(buf : Int64, idx : Int) -> Float = "blas_get_float"
+extern "C" fn native_get_float(buf : Int64, idx : Int32) -> Float = "blas_get_float"
 
 ///|
-extern "C" fn native_set_float(buf : Int64, idx : Int, val : Float) -> Unit = "blas_set_float"
+extern "C" fn native_set_float(buf : Int64, idx : Int32, val : Float) -> Unit = "blas_set_float"
 
 ///|
 extern "C" fn native_sgemm_direct(
-  trans_a : Int,
-  trans_b : Int,
-  m : Int,
-  n : Int,
-  k : Int,
+  trans_a : Int32,
+  trans_b : Int32,
+  m : Int32,
+  n : Int32,
+  k : Int32,
   alpha : Float,
   a : Int64,
-  lda : Int,
+  lda : Int32,
   b : Int64,
-  ldb : Int,
+  ldb : Int32,
   beta : Float,
   c : Int64,
-  ldc : Int,
+  ldc : Int32,
 ) -> Unit = "blas_sgemm_direct"
 
 ///|
 extern "C" fn native_sgemm_direct_batch(
-  m : Int,
-  n : Int,
-  k : Int,
+  m : Int32,
+  n : Int32,
+  k : Int32,
   a : Int64,
   b : Int64,
   c : Int64,
-  iterations : Int,
+  iterations : Int32,
 ) -> Unit = "blas_sgemm_direct_batch"
 
 ///|
@@ -259,9 +263,9 @@ extern "C" fn native_layer1_fused(
   weight : Int64,
   bias : Int64,
   output : Int64,
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit = "blas_layer1_fused"
 
 ///|
@@ -270,14 +274,14 @@ extern "C" fn native_layer2_fused(
   weight : Int64,
   bias : Int64,
   output : Int64,
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit = "blas_layer2_fused"
 
 ///|
 /// Allocate a C-side float buffer
-pub fn alloc_floats(count : Int) -> FloatBuffer {
+pub fn alloc_floats(count : Int32) -> FloatBuffer {
   FloatBuffer(native_alloc_floats(count))
 }
 
@@ -310,13 +314,13 @@ pub fn copy_from_buffer(arr : Array[Float], buf : FloatBuffer) -> Unit {
 
 ///|
 /// Get float at index from C buffer
-pub fn get_float(buf : FloatBuffer, idx : Int) -> Float {
+pub fn get_float(buf : FloatBuffer, idx : Int32) -> Float {
   native_get_float(buf.0, idx)
 }
 
 ///|
 /// Set float at index in C buffer
-pub fn set_float(buf : FloatBuffer, idx : Int, val : Float) -> Unit {
+pub fn set_float(buf : FloatBuffer, idx : Int32, val : Float) -> Unit {
   native_set_float(buf.0, idx, val)
 }
 
@@ -327,9 +331,9 @@ pub fn sgemm_direct(
   a : FloatBuffer,
   b : FloatBuffer,
   c : FloatBuffer,
-  m : Int,
-  n : Int,
-  k : Int,
+  m : Int32,
+  n : Int32,
+  k : Int32,
 ) -> Unit {
   native_sgemm_direct(0, 0, m, n, k, 1.0, a.0, k, b.0, n, 0.0, c.0, n)
 }
@@ -340,10 +344,10 @@ pub fn sgemm_direct_batch(
   a : FloatBuffer,
   b : FloatBuffer,
   c : FloatBuffer,
-  m : Int,
-  n : Int,
-  k : Int,
-  iterations~ : Int,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  iterations~ : Int32,
 ) -> Unit {
   if iterations <= 0 {
     abort("sgemm_direct_batch iterations must be positive")
@@ -359,9 +363,9 @@ pub fn layer1_fused(
   weight : FloatBuffer,
   bias : FloatBuffer,
   output : FloatBuffer,
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit {
   native_layer1_fused(
     input.0,
@@ -382,9 +386,9 @@ pub fn layer2_fused(
   weight : FloatBuffer,
   bias : FloatBuffer,
   output : FloatBuffer,
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit {
   native_layer2_fused(
     input.0,
@@ -410,19 +414,19 @@ pub struct MlpBuffers {
   weight2 : FloatBuffer
   bias2 : FloatBuffer
   output : FloatBuffer
-  batch : Int
-  input_dim : Int
-  hidden_dim : Int
-  output_dim : Int
+  batch : Int32
+  input_dim : Int32
+  hidden_dim : Int32
+  output_dim : Int32
 }
 
 ///|
 /// Create MLP buffers in C memory for zero-copy forward
 pub fn mlp_buffers_create(
-  batch : Int,
-  input_dim : Int,
-  hidden_dim : Int,
-  output_dim : Int,
+  batch : Int32,
+  input_dim : Int32,
+  hidden_dim : Int32,
+  output_dim : Int32,
 ) -> MlpBuffers {
   {
     input: alloc_floats(batch * input_dim),
@@ -522,34 +526,34 @@ extern "C" fn native_train_step(
   delta1 : Int64,
   result : Int64,
   lr : Float,
-  batch : Int,
-  input_dim : Int,
-  hidden_dim : Int,
-  output_dim : Int,
+  batch : Int32,
+  input_dim : Int32,
+  hidden_dim : Int32,
+  output_dim : Int32,
 ) -> Unit = "blas_train_step"
 
 ///|
-extern "C" fn native_zero(buf : Int64, n : Int) -> Unit = "blas_zero"
+extern "C" fn native_zero(buf : Int64, n : Int32) -> Unit = "blas_zero"
 
 ///|
 /// Opaque handle to C-side int buffer (for labels)
 pub struct IntBuffer(Int64)
 
 ///|
-extern "C" fn native_alloc_ints(count : Int) -> Int64 = "blas_alloc_ints"
+extern "C" fn native_alloc_ints(count : Int32) -> Int64 = "blas_alloc_ints"
 
 ///|
 extern "C" fn native_free_ints(buf : Int64) -> Unit = "blas_free_ints"
 
 ///|
-extern "C" fn native_set_int(buf : Int64, idx : Int, val : Int) -> Unit = "blas_set_int"
+extern "C" fn native_set_int(buf : Int64, idx : Int32, val : Int32) -> Unit = "blas_set_int"
 
 ///|
-extern "C" fn native_get_int(buf : Int64, idx : Int) -> Int = "blas_get_int"
+extern "C" fn native_get_int(buf : Int64, idx : Int32) -> Int32 = "blas_get_int"
 
 ///|
 /// Allocate a C-side int buffer
-pub fn alloc_ints(count : Int) -> IntBuffer {
+pub fn alloc_ints(count : Int32) -> IntBuffer {
   IntBuffer(native_alloc_ints(count))
 }
 
@@ -561,13 +565,13 @@ pub fn free_ints(buf : IntBuffer) -> Unit {
 
 ///|
 /// Set int at index in C buffer
-pub fn set_int(buf : IntBuffer, idx : Int, val : Int) -> Unit {
+pub fn set_int(buf : IntBuffer, idx : Int32, val : Int32) -> Unit {
   native_set_int(buf.0, idx, val)
 }
 
 ///|
 /// Get int at index from C buffer
-pub fn get_int(buf : IntBuffer, idx : Int) -> Int {
+pub fn get_int(buf : IntBuffer, idx : Int32) -> Int32 {
   native_get_int(buf.0, idx)
 }
 
@@ -595,19 +599,19 @@ pub struct MlpTrainBuffers {
   labels : IntBuffer
   result : FloatBuffer
   // Dimensions
-  batch : Int
-  input_dim : Int
-  hidden_dim : Int
-  output_dim : Int
+  batch : Int32
+  input_dim : Int32
+  hidden_dim : Int32
+  output_dim : Int32
 }
 
 ///|
 /// Create training buffers
 pub fn mlp_train_buffers_create(
-  batch : Int,
-  input_dim : Int,
-  hidden_dim : Int,
-  output_dim : Int,
+  batch : Int32,
+  input_dim : Int32,
+  hidden_dim : Int32,
+  output_dim : Int32,
 ) -> MlpTrainBuffers {
   {
     weight1: alloc_floats(input_dim * hidden_dim),
@@ -699,9 +703,9 @@ fn zero_grads(bufs : MlpTrainBuffers) -> Unit {
 pub fn mlp_train_step(
   bufs : MlpTrainBuffers,
   input : Array[Float],
-  labels : Array[Int],
+  labels : Array[Int32],
   lr : Float,
-) -> (Float, Int) {
+) -> (Float, Int32) {
   // Copy input data
   copy_to_buffer(bufs.input, input)
   // Copy labels

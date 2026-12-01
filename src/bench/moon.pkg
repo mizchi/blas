@@ -9,8 +9,5 @@ supported_targets = "native"
 pkgtype(kind: "executable")
 
 options(
-  // Link flags must be provided by CI or user:
-  // macOS: "-framework Accelerate"
-  // Linux: "-lopenblas -llapack -lm"
   targets: { "main.mbt": [ "native" ] },
 )

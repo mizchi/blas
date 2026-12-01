@@ -6,7 +6,8 @@ package "mizchi/blas/bench"
 // Errors
 
 // Types and methods
-type BenchArgs derive(Eq)
+#derive(Eq)
+type BenchArgs
 
 // Type aliases
 

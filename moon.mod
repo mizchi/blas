@@ -17,3 +17,7 @@ source = "src"
 supported_targets = "native"
 
 preferred_target = "native"
+
+options(
+  "--moonbit-unstable-prebuild": "scripts/native-link.mbtx",
+)

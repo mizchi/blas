@@ -1,12 +1,13 @@
 ///|
+#derive(Eq)
 struct BenchArgs {
-  input_size : Int
-  hidden_size : Int
-  output_size : Int
-  batch_size : Int
-  warmup : Int
-  iters : Int
-} derive(Eq)
+  input_size : Int32
+  hidden_size : Int32
+  output_size : Int32
+  batch_size : Int32
+  warmup : Int32
+  iters : Int32
+}
 
 ///|
 impl Show for BenchArgs with fn output(self, logger) {
@@ -56,7 +57,7 @@ fn print_usage(program : String) -> Unit {
 }
 
 ///|
-fn parse_positive_int(name : String, value : String) -> Result[Int, String] {
+fn parse_positive_int(name : String, value : String) -> Result[Int32, String] {
   try {
     let parsed = @string.parse_int(value)
     if parsed > 0 {
@@ -134,11 +135,11 @@ fn parse_args(args : Array[String]) -> Result[BenchArgs, String] {
     }
     return Err("unknown argument: " + arg)
   }
-  Ok({ input_size, hidden_size, output_size, batch_size, warmup, iters })
+  Ok({ input_size, hidden_size, output_size, batch_size, warmup, iters, })
 }
 
 ///|
-fn seeded_values(seed : Int, count : Int, offset : Int) -> Array[Float] {
+fn seeded_values(seed : Int32, count : Int32, offset : Int32) -> Array[Float] {
   let arr = Array::make(count, Float::from_int(0))
   let a = 1664525
   let c = 1013904223
