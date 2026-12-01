@@ -1,6 +1,6 @@
 name = "mizchi/blas"
 
-version = "0.1.3"
+version = "0.1.4"
 
 description = "BLAS bindings for MoonBit (Accelerate/OpenBLAS)"
 
